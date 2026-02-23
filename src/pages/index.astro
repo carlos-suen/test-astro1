@@ -1,0 +1,245 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../config/site";
+import Hero from "../components/widgets/Hero.astro";
+import Features from "../components/widgets/Features.astro";
+import devImg from "../assets/images/dev_balanced.png";
+import openSourceImg from "../assets/images/open-source.png";
+import Content2 from "../components/widgets/Content2.astro";
+import { string } from "astro:schema";
+
+const metadata = {
+	title: `${siteConfig.name} — 极简、极强、41M+ QPS 的分布式ID生成器`,
+	description:
+		"EachId 是一款高性能分布式ID生成器，单实例41M+ QPS，多实例140M+ QPS，零外部依赖，纯Java实现。",
+	ignoreTitleTemplate: true,
+};
+---
+
+<BaseLayout {metadata}>
+	<!-- Hero 部分 - 突出性能特点 -->
+	 <!-- 
+		title 标题
+
+		tagline 标题上小字
+
+		description 描述
+
+		classes 设置自定义classes类
+
+		bg 插槽(暂时未知如何使用)
+	
+	 -->
+	 <Hero
+		title={`<span class="bg-linear-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">EachId — Ultimate Performance ID Generator for Java</span>`}
+		tagline="高性能分布式ID生成器 — 极简、极强、41M+ QPS"
+		description="不依赖任何数据库、Redis、Zookeeper，只用最朴实的 Java + synchronized，单实例41M+ QPS，多实例140M+ QPS，轻松吊打市面所有同类方案。"
+		classes={{
+			// 容器无外边距、无最大宽度限制
+			container: "mb-0 min-w-none",  
+		}}
+		actions={[
+			{
+				text: "GitHub 仓库",
+				href: "https://github.com/carlos-suen/eachid",
+				variant: "primary",
+				icon: "lucide:github",
+			},
+			{
+				text: "了解更多",
+				href: "#quick-start",
+				variant: "secondary",
+				ariaLabel: "查看快速开始指南",
+			},
+		]},
+		bg={{}}
+	/>
+	
+	<!-- 性能数据展示 -->
+	<div class="container mx-auto px-4 py-12">
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+			<div class="bg-gradient-to-br from-blue-500/10 to-blue-600/10 rounded-xl p-6 border border-blue-500/20">
+				<div class="text-4xl font-bold text-blue-400 mb-2">41M+</div>
+				<div class="text-lg font-semibold">单实例单线程 QPS</div>
+				<div class="text-sm text-gray-400 mt-2">世界顶端水平</div>
+			</div>
+			<div class="bg-gradient-to-br from-purple-500/10 to-purple-600/10 rounded-xl p-6 border border-purple-500/20">
+				<div class="text-4xl font-bold text-purple-400 mb-2">17M+</div>
+				<div class="text-lg font-semibold">单实例64线程 QPS</div>
+				<div class="text-sm text-gray-400 mt-2">3~5倍于传统 Snowflake</div>
+			</div>
+			<div class="bg-gradient-to-br from-pink-500/10 to-pink-600/10 rounded-xl p-6 border border-pink-500/20">
+				<div class="text-4xl font-bold text-pink-400 mb-2">140M+</div>
+				<div class="text-lg font-semibold">8实例 EachIdGroup QPS</div>
+				<div class="text-sm text-gray-400 mt-2">线性扩展无瓶颈</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- Features 部分 - 突出核心特性 -->
+	 <!-- 
+		tagline 标题上小字
+
+		title 标题
+
+		subtitle 副标题
+
+		features
+	
+	 -->
+	<Features
+		tagline="核心优势"
+		title="为什么选择 EachId"
+		subtitle="最务实且性能极致的ID生成器，没有复杂概念，只有硬核性能。"
+		features={[
+			{
+				title: "极致性能",
+				description:
+					"单实例41M+ QPS，多实例140M+ QPS，批量生成轻松破亿QPS。",
+				icon: "lucide:zap",
+				iconClass: "bg-blue-500/10 text-blue-400",
+			},
+			{
+				title: "零外部依赖",
+				description: "纯Java实现，无需数据库、Redis、ZooKeeper等中间件。",
+				icon: "lucide:package-x",
+				iconClass: "bg-purple-500/10 text-purple-400",
+			},
+			{
+				title: "完全可配置",
+				description:
+					"63位完全可配置：时间戳、数据中心、WorkerId、序列号位数任意分配。",
+				icon: "lucide:sliders",
+				iconClass: "bg-pink-500/10 text-pink-400",
+			},
+		]}
+	/>
+	
+	<!-- 技术特性内容块 -->
+	<Content2
+		items={[
+			{
+				title: "全局趋势递增",
+				description:
+					"同实例严格单调递增，跨实例趋势递增，兼顾高性能与良好排序性。",
+				icon: "lucide:trending-up",
+				iconClass: "bg-blue-500/10 text-blue-400",
+			},
+			{
+				title: "动态时间步长",
+				description: "1ms到任意毫秒可调，平衡并发性能与ID容量。",
+				icon: "lucide:clock",
+				iconClass: "bg-purple-500/10 text-purple-400",
+			},
+			{
+				title: "完美时钟回拨处理",
+				description: "自动等待 + 阈值保护，确保系统稳定运行。",
+				icon: "lucide:shield",
+				iconClass: "bg-pink-500/10 text-pink-400",
+			},
+		]}
+		image={devImg}
+		imageAlt="EachId 技术架构"
+	>
+	<!-- 
+			text-2xl 设置字体大小(3xl,4xl...)
+			tracking-tight 设置间距
+			sm:text-3ml 响应式设计字体大小
+			mb-2 下边距, 数值越大距离越远
+	-->
+		<Fragment>
+			<h3 class="text-3xl font-bold tracking-tight sm:text-3xl mb-2">
+				技术特性
+			</h3>
+			EachId 采用最朴实的 Java + synchronized 实现，通过100ms或更高的时间步长 + 22bit或更多的序列号，将竞争降到最低，实现极致性能。
+		</Fragment>
+	</Content2>
+	
+	<!-- 快速开始内容块 -->
+	<Content2
+		items={[
+			{
+				title: "5行代码搞定",
+				description: "任何初中级开发者看一眼就会，零学习成本。",
+				icon: "lucide:code",
+				iconClass: "bg-indigo-500/10 text-indigo-400",
+			},
+			{
+				title: "批量生成支持",
+				description: "nextId(10000) 一次调用返回起始ID，QPS轻松破亿。",
+				icon: "lucide:layers",
+				iconClass: "bg-orange-500/10 text-orange-400",
+			},
+			{
+				title: "完美兼容前端",
+				description: "默认53位安全整数，JavaScript Number、Redis ZSET、MySQL BIGINT直接使用。",
+				icon: "lucide:check-circle",
+				iconClass: "bg-teal-500/10 text-teal-400",
+			},
+		]}
+		image={openSourceImg}
+		imageAlt="EachId 快速开始"
+		isReversed={true}
+	>
+		<Fragment>
+			<h3 class="text-2xl font-bold tracking-tight sm:text-3xl mb-2" id="quick-start">
+				快速开始
+			</h3>
+			<div class="space-y-4">
+				<div>
+					<h4 class="font-semibold text-lg mb-2">Maven 依赖</h4>
+					<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>&lt;dependency&gt;
+    &lt;groupId&gt;io.github.carlos-suen&lt;/groupId&gt;
+    &lt;artifactId&gt;eachid&lt;/artifactId&gt;
+    &lt;version&gt;2.0.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+				</div>
+				<div>
+					<h4 class="font-semibold text-lg mb-2">单实例使用</h4>
+					<pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>EachId eachId = new EachId();
+long id = eachId.nextId();           // 41M+ QPS
+long first = eachId.nextId(1000);    // 300M+ QPS</code></pre>
+				</div>
+			</div>
+		</Fragment>
+	</Content2>
+	
+	<!-- 对比表格 -->
+	<div class="container mx-auto px-4 py-12">
+		<h3 class="text-2xl font-bold tracking-tight sm:text-3xl mb-8 text-center">
+			性能对比（2025年实测）
+		</h3>
+		<div class="overflow-x-auto">
+			<table class="min-w-full divide-y divide-gray-700">
+				<thead>
+					<tr class="bg-gray-800/50">
+						<th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">项目</th>
+						<th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">单实例单线程</th>
+						<th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">单实例64线程</th>
+						<th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">外部依赖</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-gray-700">
+					<tr class="bg-green-900/20">
+						<td class="px-6 py-4 whitespace-nowrap font-bold text-green-400">EachId v2</td>
+						<td class="px-6 py-4 whitespace-nowrap font-bold">41M+</td>
+						<td class="px-6 py-4 whitespace-nowrap font-bold">17M+</td>
+						<td class="px-6 py-4 whitespace-nowrap">无</td>
+					</tr>
+					<tr>
+						<td class="px-6 py-4 whitespace-nowrap">Twitter Snowflake</td>
+						<td class="px-6 py-4 whitespace-nowrap">5~10M</td>
+						<td class="px-6 py-4 whitespace-nowrap">3~6M</td>
+						<td class="px-6 py-4 whitespace-nowrap">无</td>
+					</tr>
+					<tr>
+						<td class="px-6 py-4 whitespace-nowrap">A大厂号段方案</td>
+						<td class="px-6 py-4 whitespace-nowrap">8~15M</td>
+						<td class="px-6 py-4 whitespace-nowrap">5~12M</td>
+						<td class="px-6 py-4 whitespace-nowrap">有</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</BaseLayout>

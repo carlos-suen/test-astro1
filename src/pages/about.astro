@@ -1,0 +1,119 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getImage } from "astro:assets";
+import Content2 from "../components/widgets/Content2.astro";
+import Values from "../components/widgets/Values.astro";
+import aboutImage from "../assets/images/about-office.webp";
+import Features from "../components/widgets/Features.astro";
+
+const metadata = {
+    title: "About us",
+    description:
+        "Learn more about our vision, values, and the team behind Astro Starter Pro.",
+};
+
+const values = [
+    {
+        title: "Open source enthusiast",
+        description:
+            "Passionate about contributing to and building open-source software. EachId is my flagship project, demonstrating the power of community-driven development and transparent collaboration.",
+    },
+    {
+        title: "Performance optimization lover",
+        description:
+            "Dedicated to creating high-performance solutions. EachId achieves 41M+ QPS through meticulous optimization, proving that Java can deliver world-class performance with minimal resource consumption.",
+    },
+    {
+        title: "Always learning and building",
+        description:
+            "Continuously exploring new technologies and improving skills. As a 2026 graduate entering the professional world, I believe in hands-on learning through real projects and practical challenges.",
+    },
+];
+
+const optimizedImage = await getImage({
+    src: aboutImage,
+    format: "webp",
+});
+---
+
+<BaseLayout {metadata}>
+    <link slot="head" rel="preload" href={optimizedImage.src} as="image" />
+
+    <Content2
+        title="Carlos Suen"
+        description={[
+            "A passionate Java developer graduating in 2026 and stepping into the professional world. <br><br>",
+            "EachId is my flagship open-source project: a pure Java, zero-dependency distributed ID generator achieving 41M+ QPS single-threaded with linear scaling. <br><br>",
+            "I focus on pragmatic, high-performance solutions for real-world distributed systems — minimizing contention while maximizing simplicity and speed. <br><br>",
+            "Open source enthusiast | Performance optimization lover | Always learning and building. <br><br>",
+        ]}
+        tagline="About Me"
+        image={aboutImage}
+        imageAlt="Modern web development office"
+        actions={[
+            // {
+            //     text: "Contact Me",
+            //     href: "/contact",
+            //     variant: "primary",
+            //     icon: "lucide:mail",
+            // },
+            // {
+            //     text: "View Details",
+            //     href: "#",
+            //     variant: "secondary",
+            //     icon: "lucide:arrow-right",
+            // },
+        ]}
+    />
+
+    <!-- 联系方式 -->
+    <Features
+        classes={{ container: "pt-0 md:pt-0" }}
+        features={[
+             {
+                title: "Gmail",
+                description: "Alexking777@gmail.com",
+                icon: "lucide:mail",
+                // iconClass: "bg-yellow-500/10 text-yellow-400",
+                iconClass: "bg-green-500/10 text-green-400",
+            },
+            {
+                title: "Twitter/X",
+                description: "https://x.com/HammerSuen",
+                icon: "lucide:twitter",
+                // icon: "simple-cions:google",
+                // iconClass: "bg-green-500/10 text-green-400",
+               iconClass: "bg-white/10 text-white dark:bg-black-500/10  dark:text-black",
+            },
+            {
+                title: "Facebook",
+                description:
+                    "https://www.facebook.com",
+                icon: "lucide:facebook",
+                iconClass: "bg-blue-500/10 text-blue-400",
+            },
+            // {
+            //     title: "Technical Support",
+            //     description:
+            //         "We resolve any doubt or technical incident quickly.",
+            //     icon: "lucide:wrench",
+            //     iconClass: "bg-purple-500/10 text-purple-400",
+            // },
+            // {
+            //     title: "Strategic Consulting",
+            //     description:
+            //         "We advise you to ensure the success of your project.",
+            //     icon: "lucide:briefcase",
+            //     iconClass: "bg-pink-500/10 text-pink-400",
+            // },
+        ]}
+    />
+
+    <!--  <Values
+        items={values}
+        columns={3}
+        tagline="My Values"
+        title="What Drives Me"
+        subtitle="Core principles that guide my work and learning journey"
+    /> -->
+</BaseLayout>
